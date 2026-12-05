@@ -10,6 +10,8 @@ export default defineConfig({
   base: "/",
   integrations: [
     starlight({
+      // hagilight-starlight 0.25.0 no longer injects a default logo; keep the HagiCode icon explicitly.
+      logo: { src: "@hagicode/hagilight-core/logo.png", alt: "HagiCode" },
       title: "OpenSpec Docs",
       description: "OpenSpec documentation",
       defaultLocale: "en-US",
