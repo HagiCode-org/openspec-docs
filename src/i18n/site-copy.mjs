@@ -1,8 +1,6 @@
-import { locales as HAGILIGHT_LOCALES } from "@hagicode/hagilight-starlight/locales";
+import { locales as HAGILIGHT_LOCALES } from "@hagicode/hagilight-starlight/locales"
 
-export const LANGUAGE_OPTIONS = [
-  ...Object.values(HAGILIGHT_LOCALES).map(({ lang, label }) => ({ code: lang, label, lang })),
-];
+export const LANGUAGE_OPTIONS = [...Object.values(HAGILIGHT_LOCALES).map(({ lang, label }) => ({ code: lang, label, lang }))]
 
 /**
  * @template {Record<string, unknown>} T
@@ -11,9 +9,9 @@ export const LANGUAGE_OPTIONS = [
  * @returns {{ lang: string, languageLabel: string } & T}
  */
 function localizedCopy(locale, copy) {
-  const option = LANGUAGE_OPTIONS.find(({ code }) => code === locale);
-  if (!option) throw new RangeError(`Unsupported locale: ${locale}`);
-  return { lang: option.lang, languageLabel: option.label, ...copy };
+  const option = LANGUAGE_OPTIONS.find(({ code }) => code === locale)
+  if (!option) throw new RangeError(`Unsupported locale: ${locale}`)
+  return { lang: option.lang, languageLabel: option.label, ...copy }
 }
 
 export const SITE_COPY = {
@@ -57,12 +55,12 @@ export const SITE_COPY = {
     englishFallbackNotice: "Эта тема ещё не переведена на русский; отображается английский оригинал.",
     englishFallbackLinkLabel: "Читать оригинал на английском",
   }),
-};
+}
 
 /**
  * @param {string | undefined} locale
  * @returns {locale is keyof typeof SITE_COPY}
  */
 export function isSiteLocale(locale) {
-  return typeof locale === "string" && LANGUAGE_OPTIONS.some(({ code }) => code === locale);
+  return typeof locale === "string" && LANGUAGE_OPTIONS.some(({ code }) => code === locale)
 }

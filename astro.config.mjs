@@ -1,9 +1,9 @@
-import { defineConfig } from "astro/config";
-import sitemap from "@astrojs/sitemap";
-import starlight from "@astrojs/starlight";
-import hagilight from "@hagicode/hagilight-starlight";
-import { hagilight as hagilightDiscovery } from "@hagicode/hagilight/integration";
-import { locales as hagilightLocales } from "@hagicode/hagilight-starlight/locales";
+import { defineConfig } from "astro/config"
+import sitemap from "@astrojs/sitemap"
+import starlight from "@astrojs/starlight"
+import hagilight from "@hagicode/hagilight-starlight"
+import { hagilight as hagilightDiscovery } from "@hagicode/hagilight/integration"
+import { locales as hagilightLocales } from "@hagicode/hagilight-starlight/locales"
 
 export default defineConfig({
   site: "https://openspec.hagicode.com",
@@ -15,9 +15,7 @@ export default defineConfig({
       title: "OpenSpec Docs",
       description: "OpenSpec documentation",
       defaultLocale: "en-US",
-      locales: Object.fromEntries(
-        Object.values(hagilightLocales).map((locale) => [locale.lang, locale]),
-      ),
+      locales: Object.fromEntries(Object.values(hagilightLocales).map((locale) => [locale.lang, locale])),
       components: {
         MarkdownContent: "./src/components/EnglishFallbackMarkdownContent.astro",
         PageTitle: "./src/components/EnglishFallbackPageTitle.astro",
@@ -55,4 +53,4 @@ export default defineConfig({
     sitemap(),
     hagilightDiscovery(),
   ],
-});
+})
