@@ -1,4 +1,4 @@
-import { importUpstreamDocs } from "./upstream-docs.mjs";
+import { importUpstreamDocs } from "./upstream-docs.mjs"
 
-await importUpstreamDocs();
-console.log("Imported pinned OpenSpec docs into src/content/docs/en-US.");
+await importUpstreamDocs()
+console.log("Imported pinned OpenSpec docs into src/content/docs/en-US.")
