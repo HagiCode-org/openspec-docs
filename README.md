@@ -27,3 +27,18 @@ Subscribe to be notified of new documentation:
 - Other languages: `https://openspec.hagicode.com/rss.<locale>.xml` (for example, `https://openspec.hagicode.com/rss.zh-CN.xml`)
 
 Localized feeds do not include English fallback pages.
+
+## Development
+
+The English docs are imported from the `upstream/openspec` git submodule, so run `git submodule update --init --recursive` before the first build. pnpm is pinned in `package.json`; run `corepack enable` once. CI uses Node.js 24.
+
+```bash
+pnpm install
+pnpm run dev        # import the English docs, then start the Astro dev server
+pnpm run build      # import the English docs, then build the site
+pnpm run preview    # serve the production build
+pnpm run check      # translation baselines and astro check
+pnpm test           # run after a build: the suites assert on the built output
+```
+
+See `AGENTS.md` for the translation workflow and the deployment notes.
