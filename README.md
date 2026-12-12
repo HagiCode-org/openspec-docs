@@ -42,3 +42,7 @@ pnpm test           # run after a build: the suites assert on the built output
 ```
 
 See `AGENTS.md` for the translation workflow and the deployment notes.
+
+## License
+
+This repository does not declare a license for the site code: the package is private and has no `LICENSE` file. The OpenSpec documentation it imports from the `upstream/openspec` submodule is MIT licensed by the OpenSpec Contributors; see that submodule's `LICENSE` file.
