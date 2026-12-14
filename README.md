@@ -43,6 +43,15 @@ pnpm test           # run after a build: the suites assert on the built output
 
 See `AGENTS.md` for the translation workflow and the deployment notes.
 
+## Repository layout
+
+- `upstream/openspec/`: git submodule with the pinned English OpenSpec docs, the only source of English topics
+- `scripts/`: the import step and the translation-baseline checks
+- `src/`: site-owned Starlight config, components, locale homes and reviewed translations
+- `translations/`: translation pipeline workspace (`profile.yaml` is the human-owned configuration)
+- `test/`: `node --test` suites, which assert on the built output
+- `.github/`: docs CI and the GitHub Pages publish workflow
+
 ## License
 
 This repository does not declare a license for the site code: the package is private and has no `LICENSE` file. The OpenSpec documentation it imports from the `upstream/openspec` submodule is MIT licensed by the OpenSpec Contributors; see that submodule's `LICENSE` file.
