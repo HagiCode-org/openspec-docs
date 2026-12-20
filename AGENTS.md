@@ -54,6 +54,7 @@ Before a pull request: `pnpm run check`, `pnpm run build`, `pnpm test`.
 - `docs-deploy-gh-pages.yml` runs on pushes to `main` (and manually for `main` only) and publishes the verified build: `esa.jsonc`, `wrangler.jsonc`, and `dist/` at the `gh-pages` branch root. The build job is read-only; only the publisher needs `contents: write`. Deploy configs live in `.github/gh-pages/`. Enable Actions `GITHUB_TOKEN` write in repo settings.
 - Commit a new submodule pointer only after reviewing source changes and the generated site; publication remains gated on successful verification.
 - `.gitea/workflows/sync-main.yml` runs on the NAS Gitea (not GitHub). It pushes the NAS `main` to GitHub `main` every 30 minutes and on push, fast-forward only: it never force-pushes or mirrors, so a diverged GitHub `main` fails the run. It needs the `GH_SYNC_TOKEN` secret and leaves GitHub-only branches and tags (such as `gh-pages`) alone.
+- Git: workflow form `local-hub-source`. Commit on `main` and `git push origin main` to the NAS hub. Never push to the GitHub remote directly, and never force-push; the sync job above relays `main` to GitHub.
 
 ## Package management
 
