@@ -1,9 +1,55 @@
+@import "@hagicode/ui/theme.css";
+
 :root {
   --sl-content-width: 50rem;
 }
 
+/*
+ * Forest mapping. The default palette is hagilight's Forest preset (data-hagilight-theme="forest"),
+ * so the mapping is scoped to it. The site aliases (--site-*) are defined only here: in the other
+ * presets they are undefined, and each rule falls back to the Starlight token it used before.
+ *
+ * Light values come from :root, dark values from .dark (set on <html> by the head script in
+ * src/lib/theme-class-sync.mjs). The dark block is more specific so it wins while both apply.
+ */
+:root[data-hagilight-theme="forest"] {
+  /* Brand overrides, read from hagilight's forest tokens (packages/starlight/themes.css in hagilight). */
+  --primary: var(--sl-color-accent);
+  --primary-foreground: var(--sl-color-text-invert);
+  --primary-text: var(--sl-color-accent-high);
+  --ring: var(--sl-color-accent);
+
+  /* Link text. Starlight's accent text colour is the link colour, so it follows --primary-text. */
+  --sl-color-text-accent: var(--primary-text);
+
+  /* Radii. Starlight does not define --sl-radius-*; the forest scope maps them to the theme radius. */
+  --sl-radius-sm: var(--radius);
+  --sl-radius-md: var(--radius);
+  --sl-radius-lg: var(--radius);
+
+  /* Code blocks: Expressive Code draws the frame at --ec-brdRad plus the border width. */
+  --ec-brdRad: calc(var(--radius) - var(--ec-brdWd, 1px));
+
+  /* Site surfaces, from theme.css. */
+  --site-surface: var(--muted);
+  --site-border: var(--border);
+  --site-accent: var(--primary);
+  --site-focus: var(--ring);
+}
+
+:root.dark[data-hagilight-theme="forest"] {
+  --primary: var(--sl-color-accent);
+  --primary-foreground: var(--sl-color-text-invert);
+  --primary-text: var(--sl-color-accent-high);
+  --ring: var(--sl-color-accent);
+}
+
+:root[data-hagilight-theme="forest"] .expressive-code .copy button {
+  border-radius: var(--radius);
+}
+
 :focus-visible {
-  outline-color: var(--sl-color-text-accent);
+  outline-color: var(--site-focus, var(--sl-color-text-accent));
 }
 
 .sl-markdown-content:has(> .documentation-home-marker) > h1 {
@@ -23,7 +69,7 @@
 .sl-markdown-content:has(> .documentation-home-marker) > h2 {
   margin-block-start: 2.75rem;
   padding-block-end: 0.5rem;
-  border-block-end: 1px solid var(--sl-color-gray-5);
+  border-block-end: 1px solid var(--site-border, var(--sl-color-gray-5));
 }
 
 .sl-markdown-content:has(> .documentation-home-marker) > h3 {
@@ -33,15 +79,15 @@
 .sl-markdown-content:has(> .documentation-home-marker) > p:has(> strong:first-child) {
   margin-block: 1rem;
   padding: 1rem 1.125rem;
-  border: 1px solid var(--sl-color-gray-5);
+  border: 1px solid var(--site-border, var(--sl-color-gray-5));
   border-radius: var(--sl-radius-md);
-  background: var(--sl-color-gray-6);
+  background: var(--site-surface, var(--sl-color-gray-6));
 }
 
 .sl-markdown-content:has(> .documentation-home-marker) .sl-table-wrapper {
   margin-block: 0.75rem 1.75rem;
   overflow-x: auto;
-  border: 1px solid var(--sl-color-gray-5);
+  border: 1px solid var(--site-border, var(--sl-color-gray-5));
   border-radius: var(--sl-radius-md);
 }
 
@@ -51,12 +97,12 @@
 }
 
 .sl-markdown-content:has(> .documentation-home-marker) th {
-  background: var(--sl-color-gray-6);
+  background: var(--site-surface, var(--sl-color-gray-6));
   color: var(--sl-color-text);
 }
 
 .sl-markdown-content:has(> .documentation-home-marker) :is(a, button):focus-visible {
-  outline: 3px solid var(--sl-color-text-accent);
+  outline: 3px solid var(--site-focus, var(--sl-color-text-accent));
   outline-offset: 0.2rem;
   border-radius: var(--sl-radius-sm);
 }

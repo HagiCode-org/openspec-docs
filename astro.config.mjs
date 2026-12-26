@@ -4,6 +4,7 @@ import starlight from "@astrojs/starlight"
 import hagilight from "@hagicode/hagilight-starlight"
 import { hagilight as hagilightDiscovery } from "@hagicode/hagilight/integration"
 import { locales as hagilightLocales } from "@hagicode/hagilight-starlight/locales"
+import { THEME_CLASS_SYNC_SCRIPT } from "./src/lib/theme-class-sync.mjs"
 
 export default defineConfig({
   site: "https://openspec.hagicode.com",
@@ -21,6 +22,8 @@ export default defineConfig({
         PageTitle: "./src/components/EnglishFallbackPageTitle.astro",
       },
       customCss: ["./src/styles/site.css"],
+      // Sets the `dark` class on <html> for @hagicode/ui tokens; runs before the stylesheets load.
+      head: [{ tag: "script", content: THEME_CLASS_SYNC_SCRIPT }],
       social: [
         {
           icon: "github",
