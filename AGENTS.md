@@ -30,7 +30,7 @@ Before a pull request: `pnpm run check`, `pnpm run build`, `pnpm test`.
 - `scripts/import-upstream-docs.mjs` → `upstream-docs.mjs` (import `docs/**/*.md`, map `docs/README.md` to English home, preserve tree, resolve links/assets, fail on missing/unsupported input), `english-fallbacks.mjs` (tracks generated fallbacks in `src/content/docs/.generated-english-fallbacks.json`), `check-translation-baselines.mjs`, `check-registry-neutrality.mjs` (see Package management).
 - `translations/` — translation pipeline workspace maintained by the `doc-translation` runs; see `translations/README.md`. `profile.yaml` is the human-owned configuration (locales, sources, budgets, write scope). Run output under `translations/locales/<locale>/` is not published by itself; the site reads only `src/content/docs/`.
 - `src/` — site-owned Starlight config (`content.config.ts`), `components/`, `content/` (generated `docs/en-US/` + `translation-baselines.json`), `i18n/`, `lib/`, `pages/`, `styles/`. Generated content under `src/content/docs/en-US/` is Git-ignored and replaced every run.
-- `test/` — `built-pages.test.mjs`, `upstream-docs.test.mjs`, `hagilight-discovery.test.mjs` (robots, sitemap and RSS in `dist/`), `locale-navigation.test.mjs`, `workflows.test.mjs`.
+- `test/` — `built-pages.test.mjs`, `upstream-docs.test.mjs`, `hagilight-discovery.test.mjs` (robots, sitemap and RSS in `dist/`), `locale-navigation.test.mjs`, `theme-adoption.test.mjs` (`@hagicode/ui` theme adoption), `workflows.test.mjs`.
 
 ## Conventions
 
